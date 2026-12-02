@@ -1,0 +1,34 @@
+{
+  "synthetic": true,
+  "source": "https://ai.google.dev/api/models , https://ai.google.dev/api/generate-content",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"reply\": \"Removed source_url. Uploads already checked with earlier versions are not affected.\", \"changes\": [{\"op\": \"remove_column\", \"key\": \"source_url\", \"after\": null, \"column\": null, \"rule\": null, \"rule_type\": null, \"template\": null}], \"warnings\": []}"
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1830,
+        "candidatesTokenCount": 96,
+        "thoughtsTokenCount": 240,
+        "totalTokenCount": 2166
+      },
+      "modelVersion": "gemini-3.5-flash",
+      "responseId": "mock-response-id"
+    }
+  }
+}

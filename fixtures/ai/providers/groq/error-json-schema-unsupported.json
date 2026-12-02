@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "source": "https://console.groq.com/docs/api-reference , https://console.groq.com/docs/structured-outputs",
+  "note": "ASSUMPTION to verify: not every Groq model accepts response_format json_schema. The mock rejects it for llama-3.3-70b-versatile so the json_object fallback is exercised.",
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": {
+        "message": "This model does not support response format `json_schema`. See supported models at https://console.groq.com/docs/structured-outputs#supported-models",
+        "type": "invalid_request_error"
+      }
+    }
+  }
+}

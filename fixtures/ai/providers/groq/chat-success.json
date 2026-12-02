@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "source": "https://console.groq.com/docs/api-reference , https://console.groq.com/docs/structured-outputs",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "chatcmpl-mock",
+      "object": "chat.completion",
+      "created": 1764650000,
+      "model": "llama-3.3-70b-versatile",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"reply\": \"Removed source_url. Uploads already checked with earlier versions are not affected.\", \"changes\": [{\"op\": \"remove_column\", \"key\": \"source_url\", \"after\": null, \"column\": null, \"rule\": null, \"rule_type\": null, \"template\": null}], \"warnings\": []}"
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1650,
+        "completion_tokens": 96,
+        "total_tokens": 1746
+      },
+      "x_groq": {
+        "id": "req_mock"
+      }
+    }
+  }
+}

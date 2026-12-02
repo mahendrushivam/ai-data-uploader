@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "source": "https://openrouter.ai/docs/api-reference/list-available-models , https://openrouter.ai/docs/api-reference/errors",
+  "response": {
+    "status": 402,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": {
+        "message": "Insufficient credits. Add more using https://openrouter.ai/settings/credits",
+        "code": 402
+      }
+    }
+  }
+}

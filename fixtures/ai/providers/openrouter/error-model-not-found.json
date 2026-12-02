@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "source": "https://openrouter.ai/docs/api-reference/list-available-models , https://openrouter.ai/docs/api-reference/errors",
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": {
+        "message": "datadesk-probe-no-such-model is not a valid model ID",
+        "code": 400
+      }
+    }
+  }
+}

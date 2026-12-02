@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "source": "https://openrouter.ai/docs/api-reference/list-available-models , https://openrouter.ai/docs/api-reference/errors",
+  "note": "No retry-after header here: the UI must cope without a delay.",
+  "response": {
+    "status": 429,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": {
+        "message": "Rate limit exceeded: free-models-per-min.",
+        "code": 429
+      }
+    }
+  }
+}

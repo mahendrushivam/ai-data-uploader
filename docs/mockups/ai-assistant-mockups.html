@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DataDesk – AI template assistant mockups (proposal)</title>
+<style>
+:root {
+  --green:#217346; --green-dark:#185c37; --green-tint:#e8f3ec; --green-sel:rgba(33,115,70,.1);
+  --border:#e1e3e6; --grid-line:#e6e6e6; --head:#f5f6f7; --bg:#f7f8fa; --panel:#fff;
+  --text:#1f2328; --muted:#6b7280; --red:#c4314b; --red-tint:#fdecef; --amber:#b4690e; --amber-tint:#fff6e5;
+  --blue:#1a63c4; --blue-tint:#e8f0fc; --gray-tint:#f0f1f3;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08); --shadow-lg:0 12px 32px rgba(16,24,40,.16);
+}
+* { box-sizing:border-box; }
+body { margin:0; background:#dfe3e8; font-family:'Segoe UI',Inter,Roboto,'Liberation Sans','DejaVu Sans',sans-serif; font-size:14px; color:var(--text); }
+.doc-head { max-width:1320px; margin:0 auto; padding:32px 20px 8px; }
+.doc-head h1 { margin:0 0 6px; font-size:26px; }
+.doc-head p { margin:0; color:#4b5563; }
+.block { width:1320px; margin:24px auto; padding:20px; background:#eef1f4; border-radius:12px; }
+.block-title { display:flex; align-items:baseline; gap:12px; margin:0 0 12px; }
+.block-title .num { background:var(--green); color:#fff; border-radius:6px; padding:2px 9px; font-weight:700; font-size:14px; }
+.block-title h2 { margin:0; font-size:20px; }
+.block-title .route { color:var(--muted); font-family:'DejaVu Sans Mono',monospace; font-size:12px; }
+.notes { margin:14px 4px 0; padding:0 0 0 18px; color:#374151; columns:2; column-gap:36px; font-size:13px; line-height:1.5; }
+.notes li { break-inside:avoid; margin-bottom:4px; }
+.notes b { color:#111827; }
+
+/* browser frame */
+.frame { background:var(--bg); border-radius:10px; overflow:hidden; box-shadow:var(--shadow-lg); border:1px solid #cfd4da; }
+.chrome { height:34px; background:#e9ecef; display:flex; align-items:center; gap:8px; padding:0 12px; border-bottom:1px solid #d5d9de; }
+.dots span { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; background:#cdd2d8; }
+.url { flex:1; max-width:560px; margin-left:12px; height:22px; border-radius:11px; background:#fff; color:#6b7280; font-size:12px; display:flex; align-items:center; padding:0 12px; }
+
+/* app chrome */
+.topbar { height:52px; background:#fff; border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 20px; gap:28px; }
+.logo { font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px; }
+.logo-mark { width:26px; height:26px; border-radius:6px; background:var(--green); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:14px; }
+.nav { display:flex; gap:4px; height:100%; }
+.nav a { display:flex; align-items:center; padding:0 12px; color:var(--muted); font-weight:600; border-bottom:2px solid transparent; text-decoration:none; }
+.nav a.on { color:var(--green); border-bottom-color:var(--green); }
+.user { margin-left:auto; display:flex; align-items:center; gap:10px; color:var(--muted); }
+.avatar { width:28px; height:28px; border-radius:50%; background:var(--green-tint); color:var(--green); font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+.page { padding:22px 28px 26px; }
+.page-head { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:16px; }
+.page-head h1 { margin:0; font-size:22px; }
+.sub { color:var(--muted); margin-top:4px; }
+.muted { color:var(--muted); } .small { font-size:12px; } .strong { font-weight:600; }
+.row { display:flex; align-items:center; } .gap { gap:8px; } .gap16 { gap:16px; } .between { justify-content:space-between; } .wrap { flex-wrap:wrap; }
+.mono { font-family:'DejaVu Sans Mono',monospace; font-size:12px; }
+
+/* controls */
+.btn { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 14px; border-radius:6px; border:1px solid var(--border); background:#fff; font-weight:600; white-space:nowrap; font-size:13.5px; }
+.btn.primary { background:var(--green); border-color:var(--green); color:#fff; }
+.btn.sm { height:28px; padding:0 10px; font-size:12.5px; }
+.btn.ghost { border-color:transparent; background:transparent; color:var(--muted); }
+.btn.danger { color:var(--red); }
+.btn.outline-green { border-color:var(--green); color:var(--green); }
+.input { height:34px; border:1px solid #d4d6d9; border-radius:6px; background:#fff; padding:0 10px; display:flex; align-items:center; gap:6px; color:var(--text); }
+.input.placeholder { color:#9aa0a6; }
+.input.select { white-space:nowrap; }
+.check { white-space:nowrap; }
+.popover.arrow-left::before { content:''; position:absolute; left:-8px; top:22px; border-style:solid; border-width:8px 8px 8px 0; border-color:transparent #e1e3e6 transparent transparent; }
+.popover.arrow-left::after { content:''; position:absolute; left:-6px; top:23px; border-style:solid; border-width:7px 7px 7px 0; border-color:transparent #fff transparent transparent; }
+.select::after { content:'▾'; margin-left:auto; color:var(--muted); padding-left:8px; }
+.field { display:flex; flex-direction:column; gap:5px; }
+.field > span { font-size:12px; font-weight:600; color:#4b5563; }
+.check { display:inline-flex; align-items:center; gap:7px; }
+.cbx { width:16px; height:16px; border-radius:4px; border:1.5px solid #9aa0a6; display:inline-flex; align-items:center; justify-content:center; font-size:11px; color:#fff; background:#fff; }
+.cbx.on { background:var(--green); border-color:var(--green); }
+.radio { width:16px; height:16px; border-radius:50%; border:1.5px solid #9aa0a6; display:inline-block; position:relative; flex:none; }
+.radio.on { border-color:var(--green); } .radio.on::after { content:''; position:absolute; inset:3px; border-radius:50%; background:var(--green); }
+.toggle { width:30px; height:17px; border-radius:9px; background:#cdd2d8; position:relative; display:inline-block; }
+.toggle::after { content:''; position:absolute; top:2px; left:2px; width:13px; height:13px; border-radius:50%; background:#fff; }
+.toggle.on { background:var(--green); } .toggle.on::after { left:15px; }
+
+.card { background:#fff; border:1px solid var(--border); border-radius:8px; box-shadow:var(--shadow); }
+.card-pad { padding:16px 18px; }
+.card h3 { margin:0; font-size:15px; }
+.alert { border-radius:6px; padding:9px 12px; font-size:13px; }
+.alert.info { background:var(--blue-tint); color:#1e4e8c; }
+.alert.warn { background:var(--amber-tint); color:#7a4a0b; }
+.alert.error { background:var(--red-tint); color:#8f1d33; }
+.alert.ok { background:var(--green-tint); color:var(--green-dark); }
+
+/* tables */
+table { border-collapse:collapse; width:100%; }
+.tbl th { text-align:left; font-size:12px; color:var(--muted); font-weight:600; padding:9px 12px; background:var(--head); border-bottom:1px solid var(--border); white-space:nowrap; }
+.tbl td { padding:10px 12px; border-bottom:1px solid #eef0f2; vertical-align:middle; }
+.tbl tr:last-child td { border-bottom:0; }
+.tbl .num { text-align:right; font-variant-numeric:tabular-nums; }
+.tbl tr.hl td { background:#f6fbf8; }
+
+/* status badges */
+.badge { display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; border-radius:12px; font-size:12px; font-weight:600; white-space:nowrap; }
+.badge .dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
+.st-queued { background:var(--gray-tint); color:#4b5563; }
+.st-validating { background:var(--blue-tint); color:var(--blue); }
+.st-passed { background:var(--green-tint); color:var(--green-dark); }
+.st-warn { background:var(--amber-tint); color:var(--amber); }
+.st-failed { background:var(--red-tint); color:var(--red); }
+.st-error { background:#fff; color:var(--red); border:1px solid #f3c3cc; }
+.spin { width:11px; height:11px; border-radius:50%; border:2px solid rgba(26,99,196,.25); border-top-color:var(--blue); display:inline-block; }
+.chip { display:inline-flex; align-items:center; height:21px; padding:0 8px; border-radius:11px; font-size:12px; background:#eef0f3; color:#374151; white-space:nowrap; }
+.chip.green { background:var(--green-tint); color:var(--green-dark); }
+.chip.red { background:var(--red-tint); color:var(--red); }
+.chip.amber { background:var(--amber-tint); color:var(--amber); }
+.chip.blue { background:var(--blue-tint); color:var(--blue); }
+.chip.outline { background:#fff; border:1px dashed #b5b9bd; color:var(--muted); }
+.tcount { display:inline-block; min-width:20px; padding:0 6px; height:18px; line-height:18px; border-radius:9px; background:#e5e7eb; font-size:11px; text-align:center; margin-left:6px; color:#374151; }
+.filters { display:flex; gap:6px; }
+.fchip { height:30px; padding:0 12px; border-radius:15px; border:1px solid var(--border); background:#fff; display:inline-flex; align-items:center; font-weight:600; font-size:12.5px; color:#374151; }
+.fchip.on { background:var(--green); border-color:var(--green); color:#fff; } .fchip.on .tcount { background:rgba(255,255,255,.25); color:#fff; }
+.type { display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:18px; padding:0 4px; border-radius:4px; font-size:10.5px; font-weight:700; background:#eef0f3; color:#4b5563; margin-right:6px; }
+.t-number,.t-integer { background:#e8f0fc; color:var(--blue); } .t-date { background:#f3e8fd; color:#7b3fbf; } .t-boolean { background:var(--green-tint); color:var(--green); }
+.t-email,.t-url { background:#e6f6f8; color:#11707f; } .t-select,.t-multiselect { background:#fde8f1; color:#a3305f; }
+.req { color:var(--red); margin-left:2px; }
+
+/* steps */
+.steps { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.step { display:flex; align-items:center; gap:8px; color:var(--muted); font-weight:600; }
+.step .n { width:24px; height:24px; border-radius:50%; border:1.5px solid #b5b9bd; display:inline-flex; align-items:center; justify-content:center; font-size:12px; }
+.step.on { color:var(--green); } .step.on .n { background:var(--green); border-color:var(--green); color:#fff; }
+.step.done { color:var(--text); } .step.done .n { background:var(--green-tint); border-color:var(--green-tint); color:var(--green); }
+.step-line { width:48px; height:2px; background:#d4d6d9; }
+
+/* preview grid (matches app grid look) */
+.sheet { border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#fff; }
+.sheet table { font-size:12.5px; }
+.sheet th { background:var(--head); font-weight:600; text-align:left; padding:6px 8px; border-right:1px solid var(--grid-line); border-bottom:1px solid #d4d6d9; white-space:nowrap; color:#374151; }
+.sheet th.letter { text-align:center; color:var(--muted); font-weight:500; font-size:11px; padding:3px; }
+.sheet td { padding:5px 8px; border-right:1px solid var(--grid-line); border-bottom:1px solid var(--grid-line); white-space:nowrap; position:relative; }
+.sheet td.rn, .sheet th.rn { background:var(--head); color:var(--muted); text-align:center; width:36px; font-size:11.5px; }
+.sheet td.bad { background:#fff5f6; } .sheet td.bad::after { content:''; position:absolute; top:0; right:0; border-style:solid; border-width:0 7px 7px 0; border-color:transparent var(--red) transparent transparent; }
+.sheet td.warn { background:#fffaf0; } .sheet td.warn::after { content:''; position:absolute; top:0; right:0; border-style:solid; border-width:0 7px 7px 0; border-color:transparent #e0a030 transparent transparent; }
+.sheet td.r { text-align:right; font-variant-numeric:tabular-nums; }
+.sheet .link { color:var(--blue); }
+.sheet .cb { display:inline-block; width:14px; height:14px; border-radius:3px; border:1.5px solid #9aa0a6; vertical-align:middle; }
+.sheet .cb.on { background:var(--green); border-color:var(--green); position:relative; } .sheet .cb.on::after { content:'✓'; color:#fff; font-size:10px; position:absolute; left:2px; top:-2px; }
+.tag { display:inline-block; padding:0 7px; height:18px; line-height:18px; border-radius:9px; font-size:11.5px; margin-right:3px; }
+.excel th { background:#f3f3f3; font-weight:400; color:#555; text-align:center; }
+.excel td { font-family:'Liberation Sans',Arial,sans-serif; font-size:12px; }
+
+.tabs { display:flex; gap:2px; border-bottom:1px solid var(--border); margin-bottom:16px; }
+.tabs a { padding:9px 14px; color:var(--muted); font-weight:600; border-bottom:2px solid transparent; margin-bottom:-1px; text-decoration:none; }
+.tabs a.on { color:var(--green); border-bottom-color:var(--green); }
+.kpi { padding:14px 16px; } .kpi .v { font-size:24px; font-weight:700; margin-top:2px; } .kpi .l { color:var(--muted); font-size:12px; font-weight:600; }
+.kpi.red .v { color:var(--red); } .kpi.amber .v { color:var(--amber); }
+.bar { height:6px; border-radius:3px; background:#eef0f2; overflow:hidden; display:flex; }
+.bar i { display:block; height:100%; }
+.popover { position:absolute; background:#fff; border:1px solid var(--border); border-radius:8px; box-shadow:var(--shadow-lg); z-index:5; }
+.callout { position:absolute; background:#1f2328; color:#fff; font-size:12px; padding:6px 9px; border-radius:6px; box-shadow:var(--shadow-lg); white-space:nowrap; z-index:6; }
+.drop { border:2px dashed #b5c9bc; border-radius:10px; background:#fbfdfc; text-align:center; padding:34px 20px; }
+.drop .ic { width:52px; height:52px; border-radius:50%; background:var(--green-tint); color:var(--green); font-size:24px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px; }
+.opt { border:1.5px solid var(--border); border-radius:8px; padding:14px 16px; background:#fff; display:flex; gap:12px; align-items:flex-start; }
+.opt.on { border-color:var(--green); background:#f6fbf8; }
+.timeline { display:flex; flex-direction:column; gap:14px; margin-top:14px; }
+.tl { display:flex; align-items:center; gap:10px; }
+.tl .c { width:22px; height:22px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:12px; flex:none; }
+
+/* ---------- AI assistant additions ---------- */
+:root { --ai:#5b4fcf; --ai-tint:#efedfc; --ai-dark:#3f35a3; --add:#e9f6ee; --add-line:#9fd3b2; --mod:#fff6e5; --mod-line:#f0c987; --del:#fdecef; --del-line:#efb3bf; }
+.ai { color:var(--ai); }
+.btn.ai-btn { border-color:var(--ai); color:var(--ai); background:#fff; }
+.btn.ai-primary { background:var(--ai); border-color:var(--ai); color:#fff; }
+.chip.ai { background:var(--ai-tint); color:var(--ai-dark); }
+.alert.ai { background:var(--ai-tint); color:var(--ai-dark); }
+.pmark { width:22px; height:22px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:800; flex:none; letter-spacing:-.3px; }
+.pmark.lg { width:36px; height:36px; border-radius:8px; font-size:14px; }
+.pm-gemini { background:#e8f0fc; color:#1a63c4; } .pm-groq { background:#fdeee6; color:#b4491e; } .pm-or { background:#eceef2; color:#374151; }
+.modelbtn { display:inline-flex; align-items:center; gap:7px; height:30px; padding:0 10px; border:1px solid var(--border); border-radius:6px; background:#fff; font-size:12.5px; font-weight:600; white-space:nowrap; }
+.modelbtn .m { font-family:'DejaVu Sans Mono',monospace; font-weight:500; font-size:11.5px; color:#374151; }
+.modelbtn.open { border-color:var(--ai); box-shadow:0 0 0 3px rgba(91,79,207,.15); }
+.ptabs { display:flex; border-bottom:1px solid var(--border); }
+.ptabs a { flex:1; text-align:center; padding:10px 0; font-weight:600; color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-1px; }
+.ptabs a.on { color:var(--ai); border-bottom-color:var(--ai); }
+.ptabs a.on-green { color:var(--green); border-bottom-color:var(--green); }
+.chat { padding:14px 14px 8px; display:flex; flex-direction:column; gap:10px; background:#fbfbfd; }
+.msg-u { align-self:flex-end; max-width:86%; background:var(--green); color:#fff; border-radius:12px 12px 3px 12px; padding:8px 11px; font-size:13px; line-height:1.4; }
+.msg-a { align-self:flex-start; max-width:100%; font-size:13px; line-height:1.45; color:#1f2328; }
+.msg-a .who { font-size:11.5px; color:var(--muted); font-weight:600; margin-bottom:3px; display:flex; align-items:center; gap:6px; }
+.changes { border:1px solid #d9d5f5; border-radius:8px; background:#fff; overflow:hidden; margin-top:6px; }
+.changes .ch-head { display:flex; align-items:center; justify-content:space-between; padding:7px 10px; background:var(--ai-tint); font-size:12px; font-weight:700; color:var(--ai-dark); }
+.ch { display:flex; gap:8px; padding:8px 10px; border-top:1px solid #eeecf9; font-size:12.5px; align-items:flex-start; }
+.ch .op { width:18px; height:18px; border-radius:4px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; flex:none; margin-top:1px; }
+.op.add { background:var(--add); color:var(--green-dark); } .op.mod { background:var(--mod); color:var(--amber); } .op.del { background:var(--del); color:var(--red); }
+.ch .d { color:var(--muted); font-size:11.5px; margin-top:2px; }
+.ch-foot { display:flex; gap:8px; padding:9px 10px; border-top:1px solid #eeecf9; align-items:center; }
+.composer { border-top:1px solid var(--border); padding:10px 12px 12px; background:#fff; }
+.composer .box { border:1px solid #d4d6d9; border-radius:8px; padding:8px 10px; min-height:54px; color:#9aa0a6; font-size:13px; position:relative; }
+.composer .send { position:absolute; right:8px; bottom:7px; width:28px; height:28px; border-radius:6px; background:var(--ai); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:13px; }
+.sugg { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+.sugg span { font-size:11.5px; border:1px solid #d9d5f5; color:var(--ai-dark); background:#fff; border-radius:11px; padding:2px 9px; }
+tr.d-add td { background:var(--add); } tr.d-add td:first-child { box-shadow:inset 3px 0 0 var(--green); }
+tr.d-mod td { background:#fffbf2; } tr.d-mod td:first-child { box-shadow:inset 3px 0 0 #e0a030; }
+tr.d-del td { background:#fff7f8; color:#9aa0a6; } tr.d-del td:first-child { box-shadow:inset 3px 0 0 var(--red); } tr.d-del .strong, tr.d-del .chip, tr.d-del .type { text-decoration:line-through; opacity:.7; }
+.dtag { font-size:10.5px; font-weight:700; border-radius:4px; padding:1px 5px; margin-left:6px; vertical-align:middle; text-decoration:none !important; display:inline-block; }
+.dtag.add { background:var(--green); color:#fff; } .dtag.mod { background:#e0a030; color:#fff; } .dtag.del { background:var(--red); color:#fff; }
+.was { color:var(--muted); font-size:11.5px; text-decoration:line-through; margin-right:4px; }
+.pop-group { padding:8px 12px 4px; font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.3px; display:flex; align-items:center; gap:8px; background:#fafbfc; border-top:1px solid #eef0f2; }
+.mrow { display:flex; align-items:center; gap:8px; padding:7px 12px; font-size:12.5px; }
+.mrow .mn { font-family:'DejaVu Sans Mono',monospace; font-size:12px; }
+.mrow.sel { background:var(--ai-tint); }
+.mrow .ctx { margin-left:auto; color:var(--muted); font-size:11.5px; white-space:nowrap; }
+.tick { width:14px; color:var(--ai); font-weight:700; }
+.scrim { position:absolute; inset:0; background:rgba(17,24,39,.38); }
+.modal { position:absolute; background:#fff; border-radius:12px; box-shadow:0 24px 60px rgba(16,24,40,.3); }
+.statecard { background:#fff; border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column; }
+.statecard .sc-t { padding:9px 12px; font-size:12px; font-weight:700; background:var(--head); border-bottom:1px solid var(--border); display:flex; gap:8px; align-items:center; }
+.statecard .sc-b { padding:12px; font-size:12.5px; line-height:1.45; flex:1; display:flex; flex-direction:column; gap:8px; }
+.spin.ai { border-color:rgba(91,79,207,.25); border-top-color:var(--ai); }
+.kv { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:12.5px; }
+.kv .k { color:var(--muted); }
+.textarea { border:1px solid #d4d6d9; border-radius:6px; background:#fff; padding:8px 10px; font-size:13px; line-height:1.45; }
+.toggle { flex:none; }
+.modal .tbl td:nth-child(2), .modal .tbl td:nth-child(5) { white-space:nowrap; }
+.legend { display:inline-flex; align-items:center; gap:5px; font-size:12px; color:#4b5563; }
+.legend i { width:10px; height:10px; border-radius:2px; display:inline-block; }
+</style>
+</head>
+<body>
+<div class="doc-head">
+  <h1>DataDesk: AI template assistant mockups (proposal)</h1>
+  <p>Screens 12–17 for the AI feature. They continue screens 01–11 in <a href="mockups.html">mockups.html</a> and use the same palette and components as the shipped app.
+     The template is the seeded <b>Support tickets v2</b>. AI parts use one accent colour (violet, ✦) so it's always clear what the AI suggested.
+     <b>Model names are examples.</b> The real list is loaded from each provider when the app runs. These are static mockups: nothing is clickable. Plan and milestones: <a href="../AI_ASSISTANT_PLAN.md">AI_ASSISTANT_PLAN.md</a>.</p>
+</div>
+
+<!-- ============================================================ 12 AI PROVIDERS SETTINGS -->
+<section class="block" id="s12">
+  <div class="block-title"><span class="num">12</span><h2>Settings: AI providers and models</h2><span class="route">/settings/ai</span></div>
+  <div class="frame">
+    <div class="chrome"><span class="dots"><span></span><span></span><span></span></span><div class="url">datadesk.app/settings/ai</div></div>
+    <div class="topbar"><div class="logo"><span class="logo-mark">▦</span> DataDesk</div>
+      <nav class="nav"><a>Uploads</a><a>Templates</a><a class="on">Settings</a></nav>
+      <div class="user"><span class="avatar">D</span>Demo Analyst <span class="btn ghost sm">Sign out</span></div></div>
+    <div class="page">
+      <div class="page-head">
+        <div><h1>AI providers</h1><div class="sub">Connect the AI services the template assistant may use. Keys are encrypted on the server and never shown again after you save them.</div></div>
+      </div>
+      <div class="row gap16" style="align-items:flex-start">
+        <div style="flex:1; display:flex; flex-direction:column; gap:14px">
+
+          <!-- Gemini -->
+          <div class="card card-pad">
+            <div class="row between">
+              <div class="row gap"><span class="pmark lg pm-gemini">G</span><div><h3>Google Gemini</h3><div class="muted small">Google AI Studio API key</div></div></div>
+              <span class="badge st-passed"><span class="dot"></span>Connected · your key</span>
+            </div>
+            <div class="row gap16" style="margin-top:14px; align-items:flex-end">
+              <div class="field"><span>API key</span><div class="input mono" style="width:250px; background:#fafbfb">••••••••••••••••9f2c</div></div>
+              <div class="field"><span>Default model</span><div class="input select mono" style="width:230px">gemini-3.5-flash</div></div>
+              <div class="row gap" style="margin-left:auto"><span class="btn sm">Test connection</span><span class="btn sm">Replace key</span><span class="btn sm danger">Remove</span></div>
+            </div>
+            <div class="muted small" style="margin-top:10px">✓ Checked 2 min ago · <b>6 models</b> can return structured output and are offered in the assistant · list refreshed 3 min ago ↻</div>
+          </div>
+
+          <!-- Groq -->
+          <div class="card card-pad">
+            <div class="row between">
+              <div class="row gap"><span class="pmark lg pm-groq">Gq</span><div><h3>Groq</h3><div class="muted small">Very fast open-weight models</div></div></div>
+              <span class="badge st-validating"><span class="dot"></span>Connected · workspace key</span>
+            </div>
+            <div class="row gap16" style="margin-top:14px; align-items:flex-end">
+              <div class="field"><span>API key</span><div class="input" style="width:250px; background:#fafbfb; color:var(--muted)">Set by your administrator</div></div>
+              <div class="field"><span>Default model</span><div class="input select mono" style="width:230px">llama-3.3-70b-versatile</div></div>
+              <div class="row gap" style="margin-left:auto"><span class="btn sm">Test connection</span><span class="btn sm outline-green">Use my own key</span></div>
+            </div>
+            <div class="muted small" style="margin-top:10px">The server's <code>GROQ_API_KEY</code> is used and shared with your workspace's limits. Add your own key to use your own quota. Your key takes priority.</div>
+          </div>
+
+          <!-- OpenRouter -->
+          <div class="card card-pad" style="border-style:dashed">
+            <div class="row between">
+              <div class="row gap"><span class="pmark lg pm-or">OR</span><div><h3>OpenRouter</h3><div class="muted small">One key for models from many vendors</div></div></div>
+              <span class="badge st-queued"><span class="dot"></span>Not connected</span>
+            </div>
+            <div class="row gap" style="margin-top:14px; align-items:flex-end">
+              <div class="field" style="flex:1"><span>API key</span><div class="input placeholder mono">sk-or-v1-…  paste your OpenRouter key</div></div>
+              <span class="btn primary">Test &amp; save</span>
+            </div>
+            <div class="muted small" style="margin-top:10px">We check the key with a small test request, then load its model list. Only models that support structured (JSON) output or tool calling are shown. <span style="color:var(--blue)">Where do I find my key?</span></div>
+          </div>
+        </div>
+
+        <div style="width:380px; display:flex; flex-direction:column; gap:14px">
+          <div class="card card-pad">
+            <h3>Assistant default</h3>
+            <div class="muted small" style="margin:4px 0 10px">Used when you open the assistant. You can switch provider or model in the assistant at any time.</div>
+            <span class="modelbtn" style="width:100%"><span class="pmark pm-gemini">G</span>Gemini · <span class="m">gemini-3.5-flash</span><span class="muted" style="margin-left:auto">▾</span></span>
+          </div>
+          <div class="card card-pad">
+            <h3>What is sent to the AI</h3>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px; font-size:13px">
+              <div class="row gap" style="align-items:flex-start"><span class="cbx on">✓</span><div><b>Template definition</b> <span class="muted">(always)</span><div class="muted small">Names, types, required flags, aliases and rules</div></div></div>
+              <div class="row gap" style="align-items:flex-start"><span class="cbx on">✓</span><div><b>Column headers of a sample CSV</b><div class="muted small">Only when you attach one to a request</div></div></div>
+              <div class="row gap between" style="align-items:flex-start"><div><b>Sample rows (first 20)</b><div class="muted small">Off: no cell values leave DataDesk. Turn it on for better type and rule suggestions. You're asked again per file.</div></div><span class="toggle"></span></div>
+            </div>
+          </div>
+          <div class="card card-pad">
+            <div class="row between"><h3>Usage this month</h3><span class="muted small">Limit: 60 requests per 30 min</span></div>
+            <div class="kv" style="margin-top:10px">
+              <span class="k">Requests</span><span><b>42</b> (38 applied, 4 discarded)</span>
+              <span class="k">Tokens</span><span><b>61,200</b> in · 9,850 out</span>
+            </div>
+            <div class="bar" style="margin-top:10px"><i style="width:64%; background:#1a63c4"></i><i style="width:36%; background:#d0632c"></i></div>
+            <div class="row gap16 small" style="margin-top:6px"><span class="legend"><i style="background:#1a63c4"></i>Gemini 27</span><span class="legend"><i style="background:#d0632c"></i>Groq 15</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>Three providers:</b> Gemini, Groq and OpenRouter. Each can be <b>connected with your key</b>, <b>provided by the workspace</b> (server environment variable), or <b>not connected</b>. Your own key takes priority.</li>
+    <li>Keys are sent once, <b>encrypted at rest</b> (AES-256-GCM) with a keyed-hash <b>fingerprint</b> to recognise them, and never returned to the browser. Only the last 4 characters are shown. "Test" makes a small request to confirm the key works.</li>
+    <li><b>Models are loaded live</b> from each provider's models endpoint and cached for 10 min. Only models that can return structured output are shown, so new models appear without a release.</li>
+    <li>The browser never calls an AI provider. Every request goes through the DataDesk API, so the current CSP (<code>connect-src 'self'</code>) stays unchanged.</li>
+    <li><b>Privacy by default:</b> the assistant sees the template definition, never upload data. Sample rows are opt-in, and you're asked again for each file.</li>
+    <li>Usage comes from the <code>ai_requests</code> log (metadata only: provider, model, tokens, time, outcome). Prompts and answers are <b>not stored</b>.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 13 MODEL PICKER -->
+<section class="block" id="s13">
+  <div class="block-title"><span class="num">13</span><h2>Template builder: open the assistant, choose provider and model</h2><span class="route">/templates/:id/edit · Assistant tab</span></div>
+  <div class="frame">
+    <div class="chrome"><span class="dots"><span></span><span></span><span></span></span><div class="url">datadesk.app/templates/support-tickets/edit</div></div>
+    <div class="topbar"><div class="logo"><span class="logo-mark">▦</span> DataDesk</div>
+      <nav class="nav"><a>Uploads</a><a class="on">Templates</a><a>Settings</a></nav>
+      <div class="user"><span class="avatar">D</span>Demo Analyst</div></div>
+    <div class="page">
+      <div class="row between" style="margin-bottom:14px">
+        <div class="row gap16">
+          <div class="field"><span>Template name</span><div class="input" style="width:240px">Support tickets</div></div>
+          <div class="field"><span>Description (optional)</span><div class="input" style="width:400px">Weekly export of labelled support tickets</div></div>
+        </div>
+        <div class="row gap"><span class="muted small">Current: v2</span><span class="btn">Cancel</span><span class="btn primary">Save as v3</span></div>
+      </div>
+
+      <div class="row gap16" style="margin-bottom:12px">
+        <span class="check"><span class="cbx on">✓</span>First row contains column names</span>
+        <span class="row gap">Columns in the file that aren't in this template: <span class="input select" style="height:28px; width:170px">Ignore them</span></span>
+      </div>
+      <div class="row gap16" style="align-items:flex-start">
+        <div class="card" style="flex:1">
+          <table class="tbl">
+            <thead><tr><th style="width:28px"></th><th>Column</th><th>Type</th><th>Required</th><th>Also matches headers</th><th>Rules</th></tr></thead>
+            <tbody><tr><td class="muted">⋮⋮</td><td><span class="strong">ticket_id</span></td><td><span class="type t-integer">123</span>Integer</td><td><span class="toggle on"></span></td><td><span class="chip">Ticket #</span> <span class="chip">id</span></td><td><span class="chip">unique</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">text</span></td><td><span class="type">Aa</span>Text</td><td><span class="toggle on"></span></td><td><span class="chip">message</span> <span class="chip">body</span></td><td><span class="chip">max length 500</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">label</span></td><td><span class="type t-select">◉</span>Single select</td><td><span class="toggle on"></span></td><td><span class="chip">category</span></td><td><span class="chip">allowed values (5)</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">tags</span></td><td><span class="type t-multiselect">≡</span>Multi-value <span class="muted small">split by ,</span></td><td><span class="toggle"></span></td><td class="muted">–</td><td class="muted">–</td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">confidence</span></td><td><span class="type t-number">#</span>Number</td><td><span class="toggle"></span></td><td><span class="chip">score</span></td><td><span class="chip amber">min 0.6 ⚠</span> <span class="chip">max 1</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">needs_review</span></td><td><span class="type t-boolean">✓</span>Boolean</td><td><span class="toggle"></span></td><td class="muted">–</td><td class="muted">–</td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">created_at</span></td><td><span class="type t-date">D</span>Date</td><td><span class="toggle on"></span></td><td><span class="chip">created</span> <span class="chip">date</span></td><td class="muted">–</td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">source_url</span></td><td><span class="type t-url">↗</span>URL</td><td><span class="toggle"></span></td><td><span class="chip">url</span> <span class="chip">link</span></td><td class="muted">–</td></tr>
+</tbody>
+          </table>
+          <div style="padding:10px 12px; border-top:1px solid #eef0f2"><span class="btn sm">+ Add column</span></div>
+        </div>
+        <div style="width:420px; position:relative; min-height:640px">
+          <div class="card" style="overflow:hidden">
+            <div class="ptabs"><a>Rules</a><a class="on">✦ AI assistant</a></div>
+            <div class="row between" style="padding:10px 12px; border-bottom:1px solid #eef0f2">
+              <span class="modelbtn open"><span class="pmark pm-gemini">G</span>Gemini · <span class="m">gemini-3.5-flash</span><span class="muted">▴</span></span>
+              <span class="btn sm ghost">New chat</span>
+            </div>
+            <div class="chat" style="min-height:360px">
+              <div class="msg-a"><div class="who"><span class="ai">✦</span>Assistant</div>
+                I can <b>add, change or remove</b> columns and rules in this template. I only see its definition, not your uploads.
+                Nothing changes until you press <b>Apply</b>, and nothing is saved until you press <b>Save as v3</b>.</div>
+              <div class="sugg" style="margin-top:6px"><span>Add a priority column</span><span>Suggest header aliases</span><span>Tighten rules on confidence</span><span>Explain this template</span></div>
+            </div>
+            <div class="composer"><div class="box">Describe a change, e.g. "make created_at optional"…<span class="send">➤</span></div>
+              <div class="muted small" style="margin-top:6px">Sends the template definition to <b>Gemini</b>. No upload data.</div></div>
+          </div>
+
+          <!-- popover -->
+          <div class="popover" style="right:-4px; top:92px; width:470px">
+            <div style="padding:10px 12px; border-bottom:1px solid #eef0f2">
+              <div class="input placeholder" style="height:32px">⌕ Search models…</div>
+              <div class="row gap" style="margin-top:8px"><span class="fchip on" style="height:24px">All</span><span class="fchip" style="height:24px">Recommended</span><span class="fchip" style="height:24px">Fastest</span><span class="fchip" style="height:24px">Largest context</span></div>
+            </div>
+            <div class="pop-group"><span class="pmark pm-gemini" style="width:18px;height:18px;font-size:9px">G</span>GOOGLE GEMINI <span class="chip green" style="height:18px; font-size:10.5px">your key</span></div>
+            <div class="mrow sel"><span class="tick">✓</span><span class="mn">gemini-3.5-flash</span><span class="chip ai" style="height:18px;font-size:10.5px">Recommended</span><span class="ctx">1M ctx · fast</span></div>
+            <div class="mrow"><span class="tick"></span><span class="mn">gemini-3.6-flash</span><span class="chip" style="height:18px;font-size:10.5px">Best quality</span><span class="ctx">1M ctx · fast</span></div>
+            <div class="mrow"><span class="tick"></span><span class="mn">gemini-3.5-flash-lite</span><span class="chip" style="height:18px;font-size:10.5px">Lowest cost</span><span class="ctx">1M ctx · fastest</span></div>
+            <div class="pop-group"><span class="pmark pm-groq" style="width:18px;height:18px;font-size:9px">Gq</span>GROQ <span class="chip blue" style="height:18px; font-size:10.5px">workspace key</span></div>
+            <div class="mrow"><span class="tick"></span><span class="mn">llama-3.3-70b-versatile</span><span class="chip ai" style="height:18px;font-size:10.5px">Recommended</span><span class="ctx">128k ctx · very fast</span></div>
+            <div class="mrow"><span class="tick"></span><span class="mn">openai/gpt-oss-120b</span><span class="ctx">128k ctx · very fast</span></div>
+            <div class="mrow muted small" style="padding-top:2px">3 more models hidden: they can't return structured output</div>
+            <div class="pop-group"><span class="pmark pm-or" style="width:18px;height:18px;font-size:9px">OR</span>OPENROUTER <span class="chip" style="height:18px; font-size:10.5px">not connected</span></div>
+            <div class="mrow"><span class="muted">Connect OpenRouter to use models from Anthropic, OpenAI, Mistral, Meta and others. Recommended: <span class="mn">anthropic/claude-sonnet-4</span>.</span></div>
+            <div class="mrow" style="padding-bottom:10px"><span class="btn sm outline-green">Connect in Settings →</span></div>
+            <div class="row between" style="padding:9px 12px; border-top:1px solid #eef0f2; background:#fafbfc">
+              <span class="check small"><span class="cbx"></span>Make this my default</span><span class="muted small">Updated 3 min ago ↻</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li>The assistant is a <b>second tab next to Rules</b> in the builder's side panel, so the column table stays visible. Suggested changes appear in the table (screen 14).</li>
+    <li><b>One picker for provider and model.</b> Models are grouped by provider, with the key source shown. You can switch at any point in a conversation; each answer shows which model wrote it.</li>
+    <li>Tags come from a small <b>curated list in code</b>: Gemini 3.5 Flash (Recommended), 3.6 Flash (Best quality), 3.5 Flash-Lite (Lowest cost); Groq Llama 3.3 70B and OpenRouter Claude Sonnet 4 (Recommended). Context size comes from the provider's models API. Models that can't return structured output are hidden, with a count.</li>
+    <li>Unconnected providers stay in the list with a link to Settings, so users can find them. If no provider is connected at all, the tab shows the empty state from screen 17a.</li>
+    <li>The last model used is remembered for each user. "Make this my default" updates the Settings default (screen 12).</li>
+    <li>The footer line under the message box always says <b>what is sent and to which provider</b>.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 14 PROPOSED CHANGES -->
+<section class="block" id="s14">
+  <div class="block-title"><span class="num">14</span><h2>Assistant suggests changes: review them in the table</h2><span class="route">/templates/:id/edit · suggestion pending</span></div>
+  <div class="frame">
+    <div class="chrome"><span class="dots"><span></span><span></span><span></span></span><div class="url">datadesk.app/templates/support-tickets/edit</div></div>
+    <div class="topbar"><div class="logo"><span class="logo-mark">▦</span> DataDesk</div>
+      <nav class="nav"><a>Uploads</a><a class="on">Templates</a><a>Settings</a></nav>
+      <div class="user"><span class="avatar">D</span>Demo Analyst</div></div>
+    <div class="page">
+      <div class="row between" style="margin-bottom:14px">
+        <div class="row gap16">
+          <div class="field"><span>Template name</span><div class="input" style="width:240px">Support tickets</div></div>
+          <div class="field"><span>Description (optional)</span><div class="input" style="width:400px">Weekly export of labelled support tickets</div></div>
+        </div>
+        <div class="row gap"><span class="muted small">Current: v2</span><span class="btn">Cancel</span><span class="btn primary" style="opacity:.45">Save as v3</span></div>
+      </div>
+
+      <div class="alert ai" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
+        <span><b>✦ Previewing 3 suggested changes.</b> They aren't in your draft yet. Apply or discard them in the assistant panel.</span>
+        <span style="margin-left:auto" class="row gap16"><span class="legend"><i style="background:var(--green)"></i>added</span><span class="legend"><i style="background:#e0a030"></i>changed</span><span class="legend"><i style="background:var(--red)"></i>removed</span></span>
+      </div>
+      <div class="row gap16" style="align-items:flex-start">
+        <div class="card" style="flex:1">
+          <table class="tbl"><thead><tr><th style="width:28px"></th><th>Column</th><th>Type</th><th>Required</th><th>Also matches headers</th><th>Rules</th></tr></thead><tbody>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">ticket_id</span></td><td><span class="type t-integer">123</span>Integer</td><td><span class="toggle on"></span></td><td><span class="chip">Ticket #</span> <span class="chip">id</span></td><td><span class="chip">unique</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">text</span></td><td><span class="type">Aa</span>Text</td><td><span class="toggle on"></span></td><td><span class="chip">message</span> <span class="chip">body</span></td><td><span class="chip">max length 500</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">label</span></td><td><span class="type t-select">◉</span>Single select</td><td><span class="toggle on"></span></td><td><span class="chip">category</span></td><td><span class="chip">allowed values (5)</span></td></tr>
+<tr class="d-add"><td class="muted">⋮⋮</td><td><span class="strong">priority</span><span class="dtag add">NEW</span></td><td><span class="type t-select">◉</span>Single select</td><td><span class="toggle on"></span></td><td><span class="chip">prio</span> <span class="chip">urgency</span></td><td><span class="chip">allowed values (3)</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">tags</span></td><td><span class="type t-multiselect">≡</span>Multi-value <span class="muted small">split by ,</span></td><td><span class="toggle"></span></td><td class="muted">–</td><td class="muted">–</td></tr>
+<tr class="d-mod"><td class="muted">⋮⋮</td><td><span class="strong">confidence</span><span class="dtag mod">CHANGED</span></td><td><span class="type t-number">#</span>Number</td><td><span class="was">off</span><span class="toggle on"></span></td><td><span class="chip">score</span></td><td><span class="chip amber">min 0.6 ⚠</span> <span class="chip">max 1</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">needs_review</span></td><td><span class="type t-boolean">✓</span>Boolean</td><td><span class="toggle"></span></td><td class="muted">–</td><td class="muted">–</td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">created_at</span></td><td><span class="type t-date">D</span>Date</td><td><span class="toggle on"></span></td><td><span class="chip">created</span> <span class="chip">date</span></td><td class="muted">–</td></tr>
+<tr class="d-del"><td class="muted">⋮⋮</td><td><span class="strong">source_url</span><span class="dtag del">REMOVED</span></td><td><span class="type t-url">↗</span>URL</td><td><span class="toggle"></span></td><td><span class="chip">url</span> <span class="chip">link</span></td><td class="muted">–</td></tr></tbody></table>
+          <div style="padding:10px 12px; border-top:1px solid #eef0f2"><span class="btn sm">+ Add column</span></div>
+        </div>
+        <div style="width:420px">
+          <div class="card" style="overflow:hidden">
+            <div class="ptabs"><a>Rules</a><a class="on">✦ AI assistant</a></div>
+            <div class="row between" style="padding:10px 12px; border-bottom:1px solid #eef0f2">
+              <span class="modelbtn"><span class="pmark pm-gemini">G</span>Gemini · <span class="m">gemini-3.5-flash</span><span class="muted">▾</span></span>
+              <span class="btn sm ghost">New chat</span>
+            </div>
+            <div class="chat">
+              <div class="msg-u">Add a required priority column (low, medium, high). We stopped sending source_url. And confidence should always be filled in.</div>
+              <div class="msg-a"><div class="who"><span class="ai">✦</span>Gemini · gemini-3.5-flash · 2.1 s</div>
+                Here are 3 changes. I put <b>priority</b> after <b>label</b> and added common header spellings so existing files match automatically.
+                <div class="changes">
+                  <div class="ch-head"><span>Suggested changes · 3</span><span class="chip green" style="height:19px; font-size:11px">✓ Passes template checks</span></div>
+                  <div class="ch"><span class="cbx on">✓</span><span class="op add">+</span><div><b>Add column priority</b><div class="d">Single select · required · allowed: low, medium, high · aliases: prio, urgency · after label</div></div></div>
+                  <div class="ch"><span class="cbx on">✓</span><span class="op del">−</span><div><b>Remove column source_url</b><div class="d">Uploads already checked with v2 are not affected</div></div></div>
+                  <div class="ch"><span class="cbx on">✓</span><span class="op mod">~</span><div><b>confidence</b>: required <span class="was">off</span>→ on<div class="d">Files with empty confidence cells will now fail</div></div></div>
+                  <div class="ch-foot"><span class="btn sm ai-primary">Apply 3 changes</span><span class="btn sm">Discard</span><span class="muted small" style="margin-left:auto">Untick a change to skip it</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="composer"><div class="box">Ask for more changes…<span class="send">➤</span></div>
+              <div class="muted small" style="margin-top:6px">Sends the template definition to <b>Gemini</b>. No upload data.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>The AI never edits the template directly.</b> It returns a <b>change set</b> (add, update or remove a column; set or remove a rule; move a column; edit template settings) that DataDesk applies to a copy of your draft.</li>
+    <li>The result is checked with the <b>same shared rules the builder and the API already use</b> (<code>templateInputSchema</code>, plus the RE2 check for patterns) before it's shown. "✓ Passes template checks" means it passes the same checks that run on save.</li>
+    <li>The <b>table shows the diff in place</b>: green NEW, amber CHANGED (old value struck through), red REMOVED. Changed rules are marked on their chips.</li>
+    <li>Changes can be <b>unticked one at a time</b>. If a change depends on another one (a rule on a new column), unticking the column unticks the rule too.</li>
+    <li>While a suggestion is pending, <b>Save is disabled</b> ("Apply or discard the suggestion first"), so what you save is always what you see.</li>
+    <li>Each answer shows the provider, model and response time. Risky effects (a new required column, a removed column) get a one-line impact note.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 15 APPLIED + GUARDRAILS -->
+<section class="block" id="s15">
+  <div class="block-title"><span class="num">15</span><h2>Applied to the draft, a follow-up, and an answer fixed automatically</h2><span class="route">/templates/:id/edit</span></div>
+  <div class="frame">
+    <div class="chrome"><span class="dots"><span></span><span></span><span></span></span><div class="url">datadesk.app/templates/support-tickets/edit</div></div>
+    <div class="topbar"><div class="logo"><span class="logo-mark">▦</span> DataDesk</div>
+      <nav class="nav"><a>Uploads</a><a class="on">Templates</a><a>Settings</a></nav>
+      <div class="user"><span class="avatar">D</span>Demo Analyst</div></div>
+    <div class="page">
+      <div class="row between" style="margin-bottom:14px">
+        <div class="row gap16">
+          <div class="field"><span>Template name</span><div class="input" style="width:240px">Support tickets</div></div>
+          <div class="field"><span>Description (optional)</span><div class="input" style="width:400px">Weekly export of labelled support tickets</div></div>
+        </div>
+        <div class="row gap"><span class="muted small">Current: v2</span><span class="btn">Cancel</span><span class="btn primary" style="opacity:.45">Save as v3</span></div>
+      </div>
+
+      <div class="alert ok" style="margin-bottom:12px; display:flex; align-items:center; gap:10px">
+        <span>✓ <b>3 changes applied to your draft</b> (priority added, source_url removed, confidence required). Nothing is saved until you click <b>Save as v3</b>.</span>
+        <span class="btn sm" style="margin-left:auto">↶ Undo</span>
+      </div>
+      <div class="row gap16" style="align-items:flex-start">
+        <div class="card" style="flex:1">
+          <table class="tbl"><thead><tr><th style="width:28px"></th><th>Column</th><th>Type</th><th>Required</th><th>Also matches headers</th><th>Rules</th></tr></thead><tbody>
+<tr class="d-mod"><td class="muted">⋮⋮</td><td><span class="strong">ticket_id</span><span class="dtag mod">CHANGED</span></td><td><span class="was">Integer</span><span class="type">Aa</span>Text</td><td><span class="toggle on"></span></td><td><span class="chip">Ticket #</span> <span class="chip">id</span></td><td><span class="chip">unique</span> <span class="chip" style="background:var(--add); color:var(--green-dark)">+ pattern</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">text</span></td><td><span class="type">Aa</span>Text</td><td><span class="toggle on"></span></td><td><span class="chip">message</span> <span class="chip">body</span></td><td><span class="chip">max length 500</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">label</span></td><td><span class="type t-select">◉</span>Single select</td><td><span class="toggle on"></span></td><td><span class="chip">category</span></td><td><span class="chip">allowed values (5)</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">priority</span> <span class="ai small" title="Added by the AI assistant">✦</span></td><td><span class="type t-select">◉</span>Single select</td><td><span class="toggle on"></span></td><td><span class="chip">prio</span> <span class="chip">urgency</span></td><td><span class="chip">allowed values (3)</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">tags</span></td><td><span class="type t-multiselect">≡</span>Multi-value <span class="muted small">split by ,</span></td><td><span class="toggle"></span></td><td class="muted">–</td><td class="muted">–</td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">confidence</span> <span class="ai small">✦</span></td><td><span class="type t-number">#</span>Number</td><td><span class="toggle on"></span></td><td><span class="chip">score</span></td><td><span class="chip amber">min 0.6 ⚠</span> <span class="chip">max 1</span></td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">needs_review</span></td><td><span class="type t-boolean">✓</span>Boolean</td><td><span class="toggle"></span></td><td class="muted">–</td><td class="muted">–</td></tr>
+<tr><td class="muted">⋮⋮</td><td><span class="strong">created_at</span></td><td><span class="type t-date">D</span>Date</td><td><span class="toggle on"></span></td><td><span class="chip">created</span> <span class="chip">date</span></td><td class="muted">–</td></tr></tbody></table>
+          <div style="padding:10px 12px; border-top:1px solid #eef0f2"><span class="btn sm">+ Add column</span></div>
+        </div>
+        <div style="width:420px">
+          <div class="card" style="overflow:hidden">
+            <div class="ptabs"><a>Rules</a><a class="on">✦ AI assistant</a></div>
+            <div class="row between" style="padding:10px 12px; border-bottom:1px solid #eef0f2">
+              <span class="modelbtn"><span class="pmark pm-groq">Gq</span>Groq · <span class="m">llama-3.3-70b-versatile</span><span class="muted">▾</span></span>
+              <span class="btn sm ghost">New chat</span>
+            </div>
+            <div class="chat">
+              <div class="muted small" style="text-align:center">· · · 3 changes applied · switched to Groq · · ·</div>
+              <div class="msg-u">Ticket ids now look like TCK-1042. Add a pattern check.</div>
+              <div class="msg-a"><div class="who"><span class="ai">✦</span>Groq · llama-3.3-70b-versatile · 0.8 s</div>
+                <b>ticket_id</b> is an Integer column, so it can't hold "TCK-1042". I'll change it to Text and add a pattern.
+                <div class="changes">
+                  <div class="ch-head"><span>Suggested changes · 2</span><span class="chip green" style="height:19px; font-size:11px">✓ Passes template checks</span></div>
+                  <div class="ch"><span class="cbx on">✓</span><span class="op mod">~</span><div><b>ticket_id</b>: type <span class="was">Integer</span>→ Text<div class="d">Keeps the unique rule</div></div></div>
+                  <div class="ch"><span class="cbx on">✓</span><span class="op add">+</span><div><b>Pattern rule on ticket_id</b>: <span class="mono">^TCK-\d{4,}$</span> · Error<div class="d">Message: "Ticket id must look like TCK-1042"</div></div></div>
+                  <div class="ch" style="background:var(--amber-tint)"><span style="color:var(--amber)">⚠</span><div class="small" style="color:#7a4a0b">Old files with plain numbers (1042) will fail this pattern.</div></div>
+                  <div class="ch-foot"><span class="btn sm ai-primary">Apply 2 changes</span><span class="btn sm">Discard</span></div>
+                </div>
+                <div class="muted small" style="margin-top:6px">↻ The first answer failed a check (<i>pattern rules can't be used on an integer column</i>) and was corrected automatically.</div>
+              </div>
+            </div>
+            <div class="composer"><div class="box">Ask for more changes…<span class="send">➤</span></div>
+              <div class="muted small" style="margin-top:6px">Sends the template definition to <b>Groq</b>. No upload data.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="alert info" style="margin-top:14px">Saving creates <b>version 3</b>. Version history will show <b>"✦ AI-assisted · Gemini gemini-3.5-flash, Groq llama-3.3-70b-versatile"</b>. Uploads checked with v2 keep showing v2.</div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>Apply changes the draft only.</b> Saving still goes through the existing "Save as v3" button and <code>PUT /api/templates/:id</code>, so versioning, ownership and validation work exactly as today.</li>
+    <li><b>Undo</b> restores the draft from before the last Apply (one step per Apply, kept until you leave the page). The ✦ markers show which columns the AI touched in this session.</li>
+    <li><b>Automatic repair:</b> if an answer fails the template checks, the server sends the errors back to the model <b>once</b>. If it still fails, the user sees a plain error and nothing changes (screen 17).</li>
+    <li>Warnings written by the model (such as "old files will fail") are shown but never block anything. The template checks decide what's valid.</li>
+    <li><b>Switching model mid-conversation</b> is allowed. The next request sends the current draft and the recent messages, so the new model picks up where the old one stopped.</li>
+    <li>The saved version records that AI helped and which models (<code>template_versions.ai_assist</code>), for audit. Prompts themselves aren't stored.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 16 CREATE WITH AI -->
+<section class="block" id="s16">
+  <div class="block-title"><span class="num">16</span><h2>Create a new template with AI</h2><span class="route">/templates → ✦ Create with AI</span></div>
+  <div class="frame">
+    <div class="chrome"><span class="dots"><span></span><span></span><span></span></span><div class="url">datadesk.app/templates</div></div>
+    <div style="position:relative; height:860px">
+      <div class="topbar"><div class="logo"><span class="logo-mark">▦</span> DataDesk</div>
+        <nav class="nav"><a>Uploads</a><a class="on">Templates</a><a>Settings</a></nav>
+        <div class="user"><span class="avatar">D</span>Demo Analyst <span class="btn ghost sm">Sign out</span></div></div>
+      <div class="page">
+        <div class="page-head">
+          <div><h1>Templates</h1><div class="sub">Reusable columns and rules for checking CSV files. Only you can see your templates.</div></div>
+          <div class="row gap"><span class="btn ai-btn">✦ Create with AI</span><span class="btn primary">+ New template</span></div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px">
+          <div class="card card-pad" style="height:200px"><h3>Support tickets <span class="chip amber">★ Default</span></h3></div>
+          <div class="card card-pad" style="height:200px"><h3>Customer contacts</h3></div>
+          <div class="card card-pad" style="height:200px; border-style:dashed; box-shadow:none"></div>
+        </div>
+      </div>
+      <div class="scrim"></div>
+      <div class="modal" style="left:50%; transform:translateX(-50%); top:40px; width:1000px">
+        <div class="row between" style="padding:16px 20px; border-bottom:1px solid var(--border)">
+          <h3 style="font-size:17px"><span class="ai">✦</span> Create a template with AI</h3><span class="muted" style="font-size:18px">×</span>
+        </div>
+        <div class="row" style="align-items:stretch">
+          <div style="width:420px; padding:16px 20px; border-right:1px solid var(--border); display:flex; flex-direction:column; gap:14px">
+            <div class="field"><span>What will these files contain?</span>
+              <div class="textarea" style="height:128px">Monthly lead export from our CRM. One row per lead: email (required, unique), full name, company, country as a 2-letter code, lead score 0–100, signup date, and tags separated by semicolons.</div></div>
+            <div class="field"><span>Sample CSV (optional)</span>
+              <div class="row gap" style="border:1px solid var(--border); border-radius:6px; padding:8px 10px; background:#fafbfb">
+                <span class="type" style="background:var(--green-tint); color:var(--green); height:26px; min-width:34px">CSV</span><div style="flex:1"><b>leads_sept.csv</b><div class="muted small">1.2 MB · 9 columns · 4,380 rows (read in your browser)</div></div><span class="btn sm ghost">Remove</span></div>
+              <label class="check small" style="margin-top:6px"><span class="cbx"></span>Also send the first 20 rows for better type and rule suggestions</label>
+            </div>
+            <div class="field"><span>Model</span><span class="modelbtn" style="width:100%; height:34px"><span class="pmark pm-groq">Gq</span>Groq · <span class="m">llama-3.3-70b-versatile</span><span class="muted" style="margin-left:auto">▾</span></span></div>
+            <div class="alert info small">Sent to <b>Groq</b>: your description and the <b>9 column headers</b>. No rows (the box above is off).</div>
+            <div class="row gap"><span class="btn">↻ Regenerate</span><span class="muted small">Generated in 1.4 s</span></div>
+          </div>
+          <div style="flex:1; padding:16px 20px">
+            <div class="row between"><div><div class="muted small strong">SUGGESTED TEMPLATE</div><h3 style="font-size:17px">CRM leads</h3></div><span class="chip green">✓ Passes template checks</span></div>
+            <div class="muted small" style="margin:2px 0 10px">Monthly lead export from the CRM, one row per lead.</div>
+            <div class="card">
+              <table class="tbl" style="font-size:12.5px">
+                <thead><tr><th>Column</th><th>Type</th><th>Req.</th><th>Matches file header</th><th>Rules</th></tr></thead>
+                <tbody>
+                  <tr><td class="strong">email</td><td><span class="type t-email">@</span>Email</td><td>✓</td><td><span class="chip">Email Address</span></td><td><span class="chip">unique</span></td></tr>
+                  <tr><td class="strong">full_name</td><td><span class="type">Aa</span>Text</td><td>✓</td><td><span class="chip">Name</span></td><td><span class="chip">max length 200</span></td></tr>
+                  <tr><td class="strong">company</td><td><span class="type">Aa</span>Text</td><td></td><td><span class="chip">Company</span></td><td class="muted">–</td></tr>
+                  <tr><td class="strong">country</td><td><span class="type">Aa</span>Text</td><td></td><td><span class="chip">Country</span></td><td><span class="chip">pattern ^[A-Z]{2}$</span></td></tr>
+                  <tr><td class="strong">lead_score</td><td><span class="type t-integer">123</span>Integer</td><td></td><td><span class="chip">Score</span></td><td><span class="chip">min 0</span> <span class="chip">max 100</span></td></tr>
+                  <tr><td class="strong">signup_date</td><td><span class="type t-date">D</span>Date</td><td></td><td><span class="chip">Signed up</span></td><td class="muted">–</td></tr>
+                  <tr><td class="strong">tags</td><td><span class="type t-multiselect">≡</span>Multi-value <span class="muted small">split by ;</span></td><td></td><td><span class="chip">Tags</span></td><td class="muted">–</td></tr>
+                  <tr><td class="strong">owner</td><td><span class="type">Aa</span>Text</td><td></td><td><span class="chip">Lead Owner</span></td><td class="muted">–</td></tr>
+                  <tr><td class="strong">source</td><td><span class="type t-select">◉</span>Single select</td><td></td><td><span class="chip">Source</span></td><td><span class="chip amber">allowed values ⚠</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="alert warn small" style="margin-top:10px">⚠ <b>source</b>: the AI guessed allowed values (web, referral, event) from the header alone. Check them in the builder, or allow sample rows and regenerate.</div>
+          </div>
+        </div>
+        <div class="row between" style="padding:12px 20px; border-top:1px solid var(--border); background:#fafbfb; border-radius:0 0 12px 12px">
+          <span class="muted small">Nothing is saved yet. You'll review everything in the builder, then click <b>Create template</b>.</span>
+          <div class="row gap"><span class="btn">Cancel</span><span class="btn primary">Open in builder →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>Entry points:</b> "✦ Create with AI" on the Templates page and the empty "New template" card. Inside a new, empty builder, the assistant tab does the same thing.</li>
+    <li>Creating uses <b>the same change-set format</b> as editing: the AI "edits" an empty template. One format, one validator and one diff view for both.</li>
+    <li>The <b>sample CSV is parsed in the browser</b> with the existing shared parser. By default only its headers are sent. Columns are matched to the real headers and become aliases, so the first upload maps automatically.</li>
+    <li>"Open in builder" opens the <b>unsaved draft</b> in the normal builder with the assistant tab open and the conversation kept, for more changes. "Create template" saves v1 as usual.</li>
+    <li>Uncertain guesses (allowed values guessed from a header alone) are flagged amber so the user checks them.</li>
+    <li>Limits match the builder: at most 200 columns and the 7 rule types. Only the 9 existing column types can be suggested.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 17 STATES -->
+<section class="block" id="s17">
+  <div class="block-title"><span class="num">17</span><h2>Assistant states: empty, working, errors and limits</h2><span class="route">assistant panel</span></div>
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px">
+    <div class="statecard"><div class="sc-t"><span class="chip">a</span>No provider connected</div><div class="sc-b" style="align-items:center; text-align:center; justify-content:center">
+      <div style="font-size:28px" class="ai">✦</div><b>The assistant needs an AI provider</b><div class="muted">Connect Gemini, Groq or OpenRouter with an API key. It takes about a minute.</div><span class="btn sm ai-primary">Open AI settings</span></div></div>
+    <div class="statecard"><div class="sc-t"><span class="chip">b</span>Working</div><div class="sc-b">
+      <div class="msg-u" style="align-self:flex-end">Suggest aliases for every column</div>
+      <div class="row gap"><span class="spin ai"></span><span>Gemini is drafting changes… <span class="muted">4 s</span></span></div>
+      <span class="btn sm" style="align-self:flex-start">Cancel</span>
+      <div class="muted small">You can keep editing the table. If the template changes before the answer arrives, you're told which changes no longer apply (h).</div></div></div>
+    <div class="statecard"><div class="sc-t"><span class="chip">c</span>Provider rate limit (429)</div><div class="sc-b">
+      <div class="alert warn"><b>Groq is limiting requests on this key.</b> Try again in 18 s.</div>
+      <div class="row gap wrap"><span class="btn sm">Retry in 18 s</span><span class="btn sm ai-btn">Use Gemini · gemini-3.5-flash</span></div>
+      <div class="muted small">We offer another connected model in one click. We never switch on our own.</div></div></div>
+    <div class="statecard"><div class="sc-t"><span class="chip">d</span>Key rejected (401/403)</div><div class="sc-b">
+      <div class="alert error"><b>OpenRouter rejected your API key.</b> It may have been revoked or run out of credit.</div>
+      <span class="btn sm" style="align-self:flex-start">Update key in Settings</span>
+      <div class="muted small">The provider is marked "Needs attention" in Settings and in the model picker.</div></div></div>
+    <div class="statecard"><div class="sc-t"><span class="chip">e</span>Unusable answer</div><div class="sc-b">
+      <div class="alert error">The model's answer didn't fit the template format, even after one automatic retry. <b>Nothing was changed.</b></div>
+      <div class="row gap wrap"><span class="btn sm">Try again</span><span class="btn sm ai-btn">Try another model ▾</span></div>
+      <div class="muted small">Counts toward the model's quality score (M7 evals). "Recommended" models must stay above 90% valid answers.</div></div></div>
+    <div class="statecard"><div class="sc-t"><span class="chip">f</span>Outside what it can do</div><div class="sc-b">
+      <div class="msg-u" style="align-self:flex-end">Delete my failed uploads from last week</div>
+      <div class="msg-a"><div class="who"><span class="ai">✦</span>Assistant</div>I can only change <b>this template's</b> columns, rules and settings. Uploads are managed on the <span style="color:var(--blue)">Uploads</span> page.</div>
+      <div class="muted small">Answer with no changes: allowed, shown as text only.</div></div></div>
+    <div class="statecard"><div class="sc-t"><span class="chip">g</span>Large or destructive change</div><div class="sc-b">
+      <div class="changes" style="margin:0"><div class="ch-head"><span>Suggested changes · 7</span></div>
+        <div class="ch" style="background:var(--red-tint)"><span style="color:var(--red)">!</span><div class="small" style="color:#8f1d33"><b>Removes 6 of 8 columns.</b> Type <b>REMOVE</b> to confirm, or untick the changes you don't want.</div></div>
+        <div class="ch-foot"><span class="btn sm ai-primary" style="opacity:.45">Apply 7 changes</span><span class="btn sm">Discard</span></div></div>
+      <div class="muted small">Confirmation is required when more than half the columns are removed or more than 20 changes arrive at once.</div></div></div>
+    <div class="statecard"><div class="sc-t"><span class="chip">h</span>Suggestion no longer matches</div><div class="sc-b">
+      <div class="alert warn">You edited the template after this suggestion. <b>1 of 3 changes</b> no longer applies: column <b>tags</b> was renamed to <b>topics</b>.</div>
+      <div class="row gap wrap"><span class="btn sm ai-primary">Apply the other 2</span><span class="btn sm">Ask again</span></div>
+      <div class="muted small">Changes refer to columns by key and are re-checked against the current draft when applied.</div></div></div>
+  </div>
+  <ul class="notes">
+    <li><b>Every provider error is translated</b> into one of a few plain messages (auth, rate limit, timeout, unavailable, unusable answer). Raw provider errors go to the server log, with keys redacted.</li>
+    <li><b>Timeout:</b> 45 s per request, cancellable. No automatic retries on 4xx errors. One retry on 5xx or network errors.</li>
+    <li><b>Our own limit</b> (60 requests per user per 30 minutes, configurable) is checked before calling the provider, in the same way as the existing login rate limit.</li>
+    <li><b>Prompt-injection safe by design:</b> text from the template or a CSV is treated as data. The model can only return a change set, which the user reviews. It can't read other data, call tools or save.</li>
+  </ul>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+Email Address,Name,Company,Country,Score,Signed up,Tags,Lead Owner,Source
+ava.patel@example.com,Ava Patel,Acme Corp,US,73,2026-09-01,smb;webinar,Priya Shah,referral
+liam.garcia@example.com,Liam Garcia,Soylent Co,DE,9,2026-09-02,,Priya Shah,referral
+noah.smith@example.com,Noah Smith,Soylent Co,JP,12,2026-09-03,enterprise;priority;smb,Dana Cole,web
+mia.kim@example.com,Mia Kim,Tyrell Corp,GB,78,2026-09-04,partner,Dana Cole,referral
+zoe.rossi@example.com,Zoe Rossi,Umbrella Ltd,GB,76,2026-09-05,,Priya Shah,referral
+ethan.muller@example.com,Ethan Müller,Tyrell Corp,FR,76,2026-09-06,enterprise;newsletter;smb,Dana Cole,web
+priya.shah@example.com,Priya Shah,Tyrell Corp,SE,86,2026-09-07,,Priya Shah,referral
+arjun.nguyen@example.com,Arjun Nguyen,Soylent Co,US,77,2026-09-08,,Priya Shah,event
+sofia.silva@example.com,Sofia Silva,Soylent Co,JP,45,2026-09-09,webinar,Tom Berg,event
+lucas.brown@example.com,Lucas Brown,Initech,DE,15,2026-09-10,priority;smb;trial,Dana Cole,referral
+hana.sato@example.com,Hana Sato,Stark Industries,SE,14,2026-09-11,partner;trial;webinar,Priya Shah,event
+omar.haddad@example.com,Omar Haddad,Vandelay Imports,JP,10,2026-09-12,priority;smb;trial,Dana Cole,web
+chloe.martin@example.com,Chloe Martin,Wayne Enterprises,SE,68,2026-09-13,partner;trial,Dana Cole,referral
+mateo.lopez@example.com,Mateo Lopez,Globex,FR,65,2026-09-14,,Dana Cole,event
+ines.costa@example.com,Ines Costa,Acme Corp,FR,87,2026-09-15,,Dana Cole,event
+kenji.tanaka@example.com,Kenji Tanaka,Wayne Enterprises,GB,64,2026-09-16,partner;trial;webinar,Tom Berg,web
+leila.karimi@example.com,Leila Karimi,Vandelay Imports,GB,32,2026-09-17,,Tom Berg,web
+tomas.novak@example.com,Tomas Novak,Hooli,BR,15,2026-09-18,webinar,Priya Shah,referral
+nora.berg@example.com,Nora Berg,Hooli,NL,40,2026-09-19,newsletter;smb;trial,Dana Cole,referral
+ravi.iyer@example.com,Ravi Iyer,Umbrella Ltd,IN,15,2026-09-20,partner;webinar,Priya Shah,web
+elena.popescu@example.com,Elena Popescu,Umbrella Ltd,GB,67,2026-09-21,partner,Dana Cole,web
+yusuf.demir@example.com,Yusuf Demir,Initech,JP,73,2026-09-22,enterprise;trial,Tom Berg,event
+grace.okafor@example.com,Grace Okafor,Soylent Co,SE,88,2026-09-23,partner;smb,Dana Cole,event
+felix.weber@example.com,Felix Weber,Vandelay Imports,NL,55,2026-09-24,,Tom Berg,referral
+aisha.khan@example.com,Aisha Khan,Acme Corp,DE,13,2026-09-25,enterprise;partner;webinar,Priya Shah,referral

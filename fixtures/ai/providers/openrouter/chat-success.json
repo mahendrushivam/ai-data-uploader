@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "source": "https://openrouter.ai/docs/api-reference/list-available-models , https://openrouter.ai/docs/api-reference/errors",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "chatcmpl-mock",
+      "object": "chat.completion",
+      "created": 1764650000,
+      "model": "openai/gpt-4o-mini",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"reply\": \"Removed source_url. Uploads already checked with earlier versions are not affected.\", \"changes\": [{\"op\": \"remove_column\", \"key\": \"source_url\", \"after\": null, \"column\": null, \"rule\": null, \"rule_type\": null, \"template\": null}], \"warnings\": []}"
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1650,
+        "completion_tokens": 96,
+        "total_tokens": 1746
+      },
+      "provider": "OpenAI"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "source": "https://ai.google.dev/api/models , https://ai.google.dev/api/generate-content",
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": {
+        "code": 404,
+        "message": "models/datadesk-probe-no-such-model is not found for API version v1beta, or is not supported for generateContent.",
+        "status": "NOT_FOUND"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "source": "https://ai.google.dev/api/models , https://ai.google.dev/api/generate-content",
+  "note": "Gemini reports a bad key as HTTP 400 (not 401). Error mapping must treat reason API_KEY_INVALID as 'auth'. To confirm in the real run.",
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": {
+        "code": 400,
+        "message": "API key not valid. Please pass a valid API key.",
+        "status": "INVALID_ARGUMENT",
+        "details": [
+          {
+            "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+            "reason": "API_KEY_INVALID",
+            "domain": "googleapis.com",
+            "metadata": {
+              "service": "generativelanguage.googleapis.com"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

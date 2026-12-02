@@ -1,0 +1,193 @@
+{
+  "synthetic": true,
+  "source": "https://openrouter.ai/docs/api-reference/list-available-models , https://openrouter.ai/docs/api-reference/errors",
+  "note": "supported_parameters tells which models can return structured output. ASSUMPTION to verify: anthropic/claude-sonnet-4 lists tools but not response_format, so the adapter uses a forced tool call for it (tools mode).",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "data": [
+        {
+          "id": "anthropic/claude-sonnet-4",
+          "canonical_slug": "anthropic/claude-sonnet-4",
+          "name": "Anthropic: Claude Sonnet 4",
+          "created": 1747930371,
+          "description": "Claude Sonnet 4 (mock)",
+          "context_length": 200000,
+          "architecture": {
+            "modality": "text+image->text",
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "tokenizer": "Claude"
+          },
+          "pricing": {
+            "prompt": "0.000003",
+            "completion": "0.000015"
+          },
+          "top_provider": {
+            "context_length": 200000,
+            "max_completion_tokens": 64000,
+            "is_moderated": false
+          },
+          "supported_parameters": [
+            "include_reasoning",
+            "max_tokens",
+            "reasoning",
+            "stop",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_k",
+            "top_p"
+          ]
+        },
+        {
+          "id": "openai/gpt-4o-mini",
+          "canonical_slug": "openai/gpt-4o-mini",
+          "name": "OpenAI: GPT-4o-mini",
+          "created": 1721260800,
+          "description": "OpenAI: GPT-4o-mini (mock)",
+          "context_length": 128000,
+          "architecture": {
+            "modality": "text->text",
+            "input_modalities": [
+              "text"
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "tokenizer": "Other"
+          },
+          "pricing": {
+            "prompt": "0.00000015",
+            "completion": "0.0000006"
+          },
+          "top_provider": {
+            "context_length": 128000,
+            "max_completion_tokens": 16384,
+            "is_moderated": false
+          },
+          "supported_parameters": [
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "tools",
+            "tool_choice",
+            "response_format",
+            "structured_outputs",
+            "seed"
+          ]
+        },
+        {
+          "id": "google/gemini-2.5-flash",
+          "canonical_slug": "google/gemini-2.5-flash",
+          "name": "Google: Gemini 2.5 Flash",
+          "created": 1721260800,
+          "description": "Google: Gemini 2.5 Flash (mock)",
+          "context_length": 1048576,
+          "architecture": {
+            "modality": "text->text",
+            "input_modalities": [
+              "text"
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "tokenizer": "Other"
+          },
+          "pricing": {
+            "prompt": "0.0000003",
+            "completion": "0.0000025"
+          },
+          "top_provider": {
+            "context_length": 1048576,
+            "max_completion_tokens": 16384,
+            "is_moderated": false
+          },
+          "supported_parameters": [
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "tools",
+            "tool_choice",
+            "response_format",
+            "structured_outputs",
+            "seed"
+          ]
+        },
+        {
+          "id": "meta-llama/llama-3.3-70b-instruct",
+          "canonical_slug": "meta-llama/llama-3.3-70b-instruct",
+          "name": "Meta: Llama 3.3 70B Instruct",
+          "created": 1721260800,
+          "description": "Meta: Llama 3.3 70B Instruct (mock)",
+          "context_length": 131072,
+          "architecture": {
+            "modality": "text->text",
+            "input_modalities": [
+              "text"
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "tokenizer": "Other"
+          },
+          "pricing": {
+            "prompt": "0.00000013",
+            "completion": "0.0000004"
+          },
+          "top_provider": {
+            "context_length": 131072,
+            "max_completion_tokens": 16384,
+            "is_moderated": false
+          },
+          "supported_parameters": [
+            "max_tokens",
+            "temperature",
+            "tools",
+            "tool_choice",
+            "response_format"
+          ]
+        },
+        {
+          "id": "example/legacy-chat",
+          "canonical_slug": "example/legacy-chat",
+          "name": "Example: Legacy chat (no JSON output)",
+          "created": 1721260800,
+          "description": "Example: Legacy chat (no JSON output) (mock)",
+          "context_length": 8192,
+          "architecture": {
+            "modality": "text->text",
+            "input_modalities": [
+              "text"
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "tokenizer": "Other"
+          },
+          "pricing": {
+            "prompt": "0",
+            "completion": "0"
+          },
+          "top_provider": {
+            "context_length": 8192,
+            "max_completion_tokens": 16384,
+            "is_moderated": false
+          },
+          "supported_parameters": [
+            "max_tokens",
+            "temperature"
+          ]
+        }
+      ]
+    }
+  }
+}

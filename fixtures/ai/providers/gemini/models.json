@@ -1,0 +1,104 @@
+{
+  "synthetic": true,
+  "source": "https://ai.google.dev/api/models , https://ai.google.dev/api/generate-content",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "models": [
+        {
+          "name": "models/gemini-3.5-flash",
+          "version": "001",
+          "displayName": "Gemini 3.5 Flash",
+          "description": "Gemini 3.5 Flash (mock)",
+          "inputTokenLimit": 1048576,
+          "outputTokenLimit": 65536,
+          "supportedGenerationMethods": [
+            "generateContent",
+            "countTokens",
+            "createCachedContent",
+            "batchGenerateContent"
+          ]
+        },
+        {
+          "name": "models/gemini-3.6-flash",
+          "version": "001",
+          "displayName": "Gemini 3.6 Flash",
+          "description": "Gemini 3.6 Flash (mock)",
+          "inputTokenLimit": 1048576,
+          "outputTokenLimit": 65536,
+          "supportedGenerationMethods": [
+            "generateContent",
+            "countTokens",
+            "createCachedContent",
+            "batchGenerateContent"
+          ]
+        },
+        {
+          "name": "models/gemini-3.5-flash-lite",
+          "version": "001",
+          "displayName": "Gemini 3.5 Flash-Lite",
+          "description": "Gemini 3.5 Flash-Lite (mock)",
+          "inputTokenLimit": 1048576,
+          "outputTokenLimit": 65536,
+          "supportedGenerationMethods": [
+            "generateContent",
+            "countTokens",
+            "createCachedContent",
+            "batchGenerateContent"
+          ]
+        },
+        {
+          "name": "models/gemini-2.5-flash",
+          "version": "001",
+          "displayName": "Gemini 2.5 Flash",
+          "description": "Gemini 2.5 Flash (mock)",
+          "inputTokenLimit": 1048576,
+          "outputTokenLimit": 65536,
+          "supportedGenerationMethods": [
+            "generateContent",
+            "countTokens",
+            "createCachedContent",
+            "batchGenerateContent"
+          ]
+        },
+        {
+          "name": "models/gemini-2.5-flash-preview-tts",
+          "version": "001",
+          "displayName": "Gemini 2.5 Flash TTS",
+          "description": "Gemini 2.5 Flash TTS (mock)",
+          "inputTokenLimit": 8192,
+          "outputTokenLimit": 16384,
+          "supportedGenerationMethods": [
+            "generateContent"
+          ]
+        },
+        {
+          "name": "models/text-embedding-004",
+          "version": "001",
+          "displayName": "Text Embedding 004",
+          "description": "Text Embedding 004 (mock)",
+          "inputTokenLimit": 2048,
+          "outputTokenLimit": 1,
+          "supportedGenerationMethods": [
+            "embedContent"
+          ]
+        },
+        {
+          "name": "models/gemini-legacy-tuning",
+          "version": "001",
+          "displayName": "Legacy model without generateContent",
+          "description": "Legacy model without generateContent (mock)",
+          "inputTokenLimit": 32768,
+          "outputTokenLimit": 8192,
+          "supportedGenerationMethods": [
+            "createTunedModel"
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Model ids follow the product owner's choice (plan §0.2 C6); context limits are placeholders. Includes a TTS and an embedding model (never offered) and one model without generateContent (hidden, counted)."
+}

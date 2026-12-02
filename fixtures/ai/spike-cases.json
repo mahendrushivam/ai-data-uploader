@@ -1,0 +1,537 @@
+{
+  "about": "M0 smoke-test cases (npm run ai:smoke). 'prompt' is sent to each provider; 'expect' lists the operations a good answer contains; 'mockAnswer' is what the mock providers return (a valid answer in the strict wire format, see shared/src/aiWire.ts).",
+  "cases": [
+    {
+      "id": "add_column",
+      "mode": "edit",
+      "template": "support_tickets_v2.template.json",
+      "prompt": "Add a required priority column with the values low, medium and high. Put it after label.",
+      "expect": [
+        {
+          "op": "add_column",
+          "key": "priority"
+        },
+        {
+          "op": "set_rule",
+          "key": "priority"
+        }
+      ],
+      "mockAnswer": {
+        "reply": "Added a required priority column after label, limited to low, medium and high.",
+        "changes": [
+          {
+            "op": "add_column",
+            "key": null,
+            "after": "label",
+            "column": {
+              "key": "priority",
+              "name": "priority",
+              "type": "select",
+              "required": true,
+              "delimiter": null,
+              "aliases": [
+                "prio",
+                "urgency"
+              ]
+            },
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "set_rule",
+            "key": "priority",
+            "after": null,
+            "column": null,
+            "rule": {
+              "type": "allowed_values",
+              "severity": "error",
+              "message": null,
+              "value": null,
+              "pattern": null,
+              "ignore_case": null,
+              "values": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "case_sensitive": false
+            },
+            "rule_type": null,
+            "template": null
+          }
+        ],
+        "warnings": [
+          {
+            "change": 0,
+            "message": "Files without a priority column will now fail."
+          }
+        ]
+      }
+    },
+    {
+      "id": "remove_column",
+      "mode": "edit",
+      "template": "support_tickets_v2.template.json",
+      "prompt": "We stopped sending source_url. Remove that column.",
+      "expect": [
+        {
+          "op": "remove_column",
+          "key": "source_url"
+        }
+      ],
+      "mockAnswer": {
+        "reply": "Removed source_url. Uploads already checked with earlier versions are not affected.",
+        "changes": [
+          {
+            "op": "remove_column",
+            "key": "source_url",
+            "after": null,
+            "column": null,
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "id": "update_column_and_rule",
+      "mode": "edit",
+      "template": "support_tickets_v2.template.json",
+      "prompt": "confidence must always be filled in, and the text column should allow up to 1000 characters.",
+      "expect": [
+        {
+          "op": "update_column",
+          "key": "confidence"
+        },
+        {
+          "op": "set_rule",
+          "key": "text"
+        }
+      ],
+      "mockAnswer": {
+        "reply": "confidence is now required, and text allows up to 1000 characters.",
+        "changes": [
+          {
+            "op": "update_column",
+            "key": "confidence",
+            "after": null,
+            "column": {
+              "key": null,
+              "name": null,
+              "type": null,
+              "required": true,
+              "delimiter": null,
+              "aliases": null
+            },
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "set_rule",
+            "key": "text",
+            "after": null,
+            "column": null,
+            "rule": {
+              "type": "max_length",
+              "severity": "error",
+              "message": null,
+              "value": "1000",
+              "pattern": null,
+              "ignore_case": null,
+              "values": null,
+              "case_sensitive": null
+            },
+            "rule_type": null,
+            "template": null
+          }
+        ],
+        "warnings": [
+          {
+            "change": 0,
+            "message": "Files with empty confidence cells will now fail."
+          }
+        ]
+      }
+    },
+    {
+      "id": "type_change_with_rule",
+      "mode": "edit",
+      "template": "support_tickets_v2.template.json",
+      "prompt": "Ticket ids now look like TCK-1042. Add a pattern check for them.",
+      "expect": [
+        {
+          "op": "update_column",
+          "key": "ticket_id"
+        },
+        {
+          "op": "set_rule",
+          "key": "ticket_id"
+        }
+      ],
+      "mockAnswer": {
+        "reply": "ticket_id is an integer column, so I changed it to text and added a pattern.",
+        "changes": [
+          {
+            "op": "update_column",
+            "key": "ticket_id",
+            "after": null,
+            "column": {
+              "key": null,
+              "name": null,
+              "type": "text",
+              "required": null,
+              "delimiter": null,
+              "aliases": null
+            },
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "set_rule",
+            "key": "ticket_id",
+            "after": null,
+            "column": null,
+            "rule": {
+              "type": "regex",
+              "severity": "error",
+              "message": "Ticket id must look like TCK-1042",
+              "value": null,
+              "pattern": "^TCK-\\d{4,}$",
+              "ignore_case": false,
+              "values": null,
+              "case_sensitive": null
+            },
+            "rule_type": null,
+            "template": null
+          }
+        ],
+        "warnings": [
+          {
+            "change": 1,
+            "message": "Old files with plain numbers (1042) will fail this pattern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create_from_headers",
+      "mode": "create",
+      "template": null,
+      "sample": "crm_leads_sample.csv",
+      "prompt": "Monthly lead export from our CRM. One row per lead: email (required, unique), full name, company, country as a 2-letter code, lead score 0-100, signup date, and tags separated by semicolons.",
+      "expect": [
+        {
+          "op": "add_column",
+          "min": 7
+        },
+        {
+          "op": "update_template"
+        }
+      ],
+      "mockAnswer": {
+        "reply": "Here is a template for your CRM leads, matched to the 9 headers in your file.",
+        "changes": [
+          {
+            "op": "update_template",
+            "key": null,
+            "after": null,
+            "column": null,
+            "rule": null,
+            "rule_type": null,
+            "template": {
+              "name": "CRM leads",
+              "description": "Monthly lead export from the CRM, one row per lead.",
+              "has_header_row": true,
+              "allow_extra_columns": true
+            }
+          },
+          {
+            "op": "add_column",
+            "key": null,
+            "after": null,
+            "column": {
+              "key": "email",
+              "name": "email",
+              "type": "email",
+              "required": true,
+              "delimiter": null,
+              "aliases": [
+                "Email Address"
+              ]
+            },
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "set_rule",
+            "key": "email",
+            "after": null,
+            "column": null,
+            "rule": {
+              "type": "unique",
+              "severity": "error",
+              "message": null,
+              "value": null,
+              "pattern": null,
+              "ignore_case": null,
+              "values": null,
+              "case_sensitive": null
+            },
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "add_column",
+            "key": null,
+            "after": null,
+            "column": {
+              "key": "full_name",
+              "name": "full_name",
+              "type": "text",
+              "required": true,
+              "delimiter": null,
+              "aliases": [
+                "Name"
+              ]
+            },
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "set_rule",
+            "key": "full_name",
+            "after": null,
+            "column": null,
+            "rule": {
+              "type": "max_length",
+              "severity": "error",
+              "message": null,
+              "value": "200",
+              "pattern": null,
+              "ignore_case": null,
+              "values": null,
+              "case_sensitive": null
+            },
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "add_column",
+            "key": null,
+            "after": null,
+            "column": {
+              "key": "company",
+              "name": "company",
+              "type": "text",
+              "required": false,
+              "delimiter": null,
+              "aliases": [
+                "Company"
+              ]
+            },
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "add_column",
+            "key": null,
+            "after": null,
+            "column": {
+              "key": "country",
+              "name": "country",
+              "type": "text",
+              "required": false,
+              "delimiter": null,
+              "aliases": [
+                "Country"
+              ]
+            },
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "set_rule",
+            "key": "country",
+            "after": null,
+            "column": null,
+            "rule": {
+              "type": "regex",
+              "severity": "error",
+              "message": "Use a 2-letter country code, e.g. GB",
+              "value": null,
+              "pattern": "^[A-Z]{2}$",
+              "ignore_case": null,
+              "values": null,
+              "case_sensitive": null
+            },
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "add_column",
+            "key": null,
+            "after": null,
+            "column": {
+              "key": "lead_score",
+              "name": "lead_score",
+              "type": "integer",
+              "required": false,
+              "delimiter": null,
+              "aliases": [
+                "Score"
+              ]
+            },
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "set_rule",
+            "key": "lead_score",
+            "after": null,
+            "column": null,
+            "rule": {
+              "type": "min",
+              "severity": "error",
+              "message": null,
+              "value": "0",
+              "pattern": null,
+              "ignore_case": null,
+              "values": null,
+              "case_sensitive": null
+            },
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "set_rule",
+            "key": "lead_score",
+            "after": null,
+            "column": null,
+            "rule": {
+              "type": "max",
+              "severity": "error",
+              "message": null,
+              "value": "100",
+              "pattern": null,
+              "ignore_case": null,
+              "values": null,
+              "case_sensitive": null
+            },
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "add_column",
+            "key": null,
+            "after": null,
+            "column": {
+              "key": "signup_date",
+              "name": "signup_date",
+              "type": "date",
+              "required": false,
+              "delimiter": null,
+              "aliases": [
+                "Signed up"
+              ]
+            },
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "add_column",
+            "key": null,
+            "after": null,
+            "column": {
+              "key": "tags",
+              "name": "tags",
+              "type": "multiselect",
+              "required": false,
+              "delimiter": ";",
+              "aliases": [
+                "Tags"
+              ]
+            },
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "add_column",
+            "key": null,
+            "after": null,
+            "column": {
+              "key": "owner",
+              "name": "owner",
+              "type": "text",
+              "required": false,
+              "delimiter": null,
+              "aliases": [
+                "Lead Owner"
+              ]
+            },
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "add_column",
+            "key": null,
+            "after": null,
+            "column": {
+              "key": "source",
+              "name": "source",
+              "type": "select",
+              "required": false,
+              "delimiter": null,
+              "aliases": [
+                "Source"
+              ]
+            },
+            "rule": null,
+            "rule_type": null,
+            "template": null
+          },
+          {
+            "op": "set_rule",
+            "key": "source",
+            "after": null,
+            "column": null,
+            "rule": {
+              "type": "allowed_values",
+              "severity": "error",
+              "message": null,
+              "value": null,
+              "pattern": null,
+              "ignore_case": null,
+              "values": [
+                "web",
+                "referral",
+                "event"
+              ],
+              "case_sensitive": null
+            },
+            "rule_type": null,
+            "template": null
+          }
+        ],
+        "warnings": [
+          {
+            "change": 15,
+            "message": "source: the allowed values were guessed from the header alone. Check them."
+          }
+        ]
+      }
+    }
+  ]
+}

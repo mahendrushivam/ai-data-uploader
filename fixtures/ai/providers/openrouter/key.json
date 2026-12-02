@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "source": "https://openrouter.ai/docs/api-reference/api-keys/get-current-api-key",
+  "note": "Used to test a key without spending credits.",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "data": {
+        "label": "sk-or-v1-…mock",
+        "usage": 0.42,
+        "limit": null,
+        "is_free_tier": false
+      }
+    }
+  }
+}

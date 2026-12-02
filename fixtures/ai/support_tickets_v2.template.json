@@ -1,0 +1,142 @@
+{
+  "name": "Support tickets",
+  "description": "Weekly export of labelled support tickets for the ML review queue.",
+  "hasHeaderRow": true,
+  "allowExtraColumns": true,
+  "columns": [
+    {
+      "key": "ticket_id",
+      "name": "ticket_id",
+      "type": "integer",
+      "required": true,
+      "delimiter": null,
+      "aliases": [
+        "Ticket #",
+        "ticket id",
+        "id"
+      ],
+      "rules": [
+        {
+          "type": "unique",
+          "params": {},
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "key": "text",
+      "name": "text",
+      "type": "text",
+      "required": true,
+      "delimiter": null,
+      "aliases": [
+        "message",
+        "body"
+      ],
+      "rules": [
+        {
+          "type": "max_length",
+          "params": {
+            "value": 500
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "key": "label",
+      "name": "label",
+      "type": "select",
+      "required": true,
+      "delimiter": null,
+      "aliases": [
+        "category"
+      ],
+      "rules": [
+        {
+          "type": "allowed_values",
+          "params": {
+            "values": [
+              "bug",
+              "praise",
+              "billing",
+              "question",
+              "feature_request"
+            ],
+            "case_sensitive": false
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "key": "tags",
+      "name": "tags",
+      "type": "multiselect",
+      "required": false,
+      "delimiter": ",",
+      "aliases": [],
+      "rules": []
+    },
+    {
+      "key": "confidence",
+      "name": "confidence",
+      "type": "number",
+      "required": false,
+      "delimiter": null,
+      "aliases": [
+        "score"
+      ],
+      "rules": [
+        {
+          "type": "max",
+          "params": {
+            "value": 1
+          },
+          "severity": "error"
+        },
+        {
+          "type": "min",
+          "params": {
+            "value": 0.6
+          },
+          "severity": "warning",
+          "message": "Low confidence: double-check the label"
+        }
+      ]
+    },
+    {
+      "key": "needs_review",
+      "name": "needs_review",
+      "type": "boolean",
+      "required": false,
+      "delimiter": null,
+      "aliases": [],
+      "rules": []
+    },
+    {
+      "key": "created_at",
+      "name": "created_at",
+      "type": "date",
+      "required": true,
+      "delimiter": null,
+      "aliases": [
+        "created",
+        "date"
+      ],
+      "rules": []
+    },
+    {
+      "key": "source_url",
+      "name": "source_url",
+      "type": "url",
+      "required": false,
+      "delimiter": null,
+      "aliases": [
+        "url",
+        "link"
+      ],
+      "rules": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "source": "https://openrouter.ai/docs/features/tool-calling",
+  "note": "A forced tool call (tools mode): the JSON answer is in tool_calls[0].function.arguments, as a string.",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "gen-mock",
+      "provider": "Anthropic",
+      "model": "anthropic/claude-sonnet-4",
+      "object": "chat.completion",
+      "created": 1764650000,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "native_finish_reason": "tool_use",
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "toolu_mock",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "propose_template_changes",
+                  "arguments": "{\"reply\": \"Removed source_url. Uploads already checked with earlier versions are not affected.\", \"changes\": [{\"op\": \"remove_column\", \"key\": \"source_url\", \"after\": null, \"column\": null, \"rule\": null, \"rule_type\": null, \"template\": null}], \"warnings\": []}"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2210,
+        "completion_tokens": 120,
+        "total_tokens": 2330
+      }
+    }
+  }
+}

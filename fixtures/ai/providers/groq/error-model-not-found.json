@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "source": "https://console.groq.com/docs/api-reference , https://console.groq.com/docs/structured-outputs",
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": {
+        "message": "The model `datadesk-probe-no-such-model` does not exist or you do not have access to it.",
+        "type": "invalid_request_error",
+        "code": "model_not_found"
+      }
+    }
+  }
+}

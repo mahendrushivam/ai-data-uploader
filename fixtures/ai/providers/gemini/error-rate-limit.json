@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "source": "https://ai.google.dev/api/models , https://ai.google.dev/api/generate-content",
+  "note": "Retry delay comes from RetryInfo.retryDelay, not a header.",
+  "response": {
+    "status": 429,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": {
+        "code": 429,
+        "message": "You exceeded your current quota, please check your plan and billing details.",
+        "status": "RESOURCE_EXHAUSTED",
+        "details": [
+          {
+            "@type": "type.googleapis.com/google.rpc.RetryInfo",
+            "retryDelay": "18s"
+          }
+        ]
+      }
+    }
+  }
+}
